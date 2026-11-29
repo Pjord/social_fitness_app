@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -9,7 +11,7 @@ class StartScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(28.0),
+          padding: AppSpacing.paddingLg,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -19,9 +21,9 @@ class StartScreen extends StatelessWidget {
                 size: 64,
                 color: AppColors.primary,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.lg),
               const Text(
-                'LOCK-IN',
+                AppStrings.appName,
                 style: TextStyle(
                   fontSize: 16,
                   letterSpacing: 4,
@@ -29,19 +31,18 @@ class StartScreen extends StatelessWidget {
                   color: AppColors.primary,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
               const Text(
-                'Your fitness journey starts here.',
+                AppStrings.tagline,
                 style: TextStyle(
                   fontSize: 36,
                   fontWeight: FontWeight.bold,
                   height: 1.2,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
               const Text(
-                'Share your progress, connect with others, '
-                'earn points and stay motivated together.',
+                AppStrings.appDescription,
                 style: TextStyle(
                   fontSize: 16,
                   color: AppColors.textSecondary,
@@ -54,19 +55,19 @@ class StartScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {},
-                  child: const Text('Get Started'),
+                  child: const Text(AppStrings.getStarted),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
               SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: OutlinedButton(
                   onPressed: () {},
-                  child: const Text('Log In'),
+                  child: const Text(AppStrings.logIn),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
             ],
           ),
         ),
