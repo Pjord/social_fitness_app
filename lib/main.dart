@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/constants/app_strings.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/start_screen.dart';
 
@@ -18,7 +19,7 @@ class LockInApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Lock-In',
+      title: AppStrings.appName,
       theme: AppTheme.darkTheme,
       home: const StartScreen(),
     );
