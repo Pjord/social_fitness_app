@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../posts/presentation/widgets/create_post_sheet.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
+
+  void _showCreatePostSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusXl)),
+      ),
+      builder: (_) => const CreatePostSheet(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,13 +127,31 @@ class HomeTab extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xl),
 
-          // Section Header
-          const Text(
-            'Community Feed',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+          // Section Header with Create Post Action
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Community Feed',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              ElevatedButton.icon(
+                onPressed: () => _showCreatePostSheet(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.black,
+                  minimumSize: const Size(0, 36),
+                ),
+                icon: const Icon(Icons.add, size: 16),
+                label: const Text(
+                  'Create Post',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: AppSpacing.md),
 
