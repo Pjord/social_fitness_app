@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../workouts/presentation/widgets/log_workout_sheet.dart';
 
 class WorkoutsTab extends StatelessWidget {
   const WorkoutsTab({super.key});
+
+  void _showLogWorkoutSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusXl)),
+      ),
+      builder: (_) => const LogWorkoutSheet(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +44,7 @@ class WorkoutsTab extends StatelessWidget {
                 ),
               ),
               ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: () => _showLogWorkoutSheet(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.black,
