@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/start_screen.dart';
-import '../../features/home/presentation/home_screen.dart';
+import '../../features/home/presentation/main_shell_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../constants/app_routes.dart';
 
@@ -24,7 +24,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: AppRoutes.home,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const MainShellScreen(),
     ),
     GoRoute(
       path: AppRoutes.profile,
