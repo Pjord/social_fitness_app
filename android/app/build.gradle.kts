@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.example.social_fitness_app"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = ""
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
