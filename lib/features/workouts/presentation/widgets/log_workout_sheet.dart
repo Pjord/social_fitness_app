@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../providers/workouts_provider.dart';
 
-class LogWorkoutSheet extends StatefulWidget {
+class LogWorkoutSheet extends ConsumerStatefulWidget {
   const LogWorkoutSheet({super.key});
 
   @override
-  State<LogWorkoutSheet> createState() => _LogWorkoutSheetState();
+  ConsumerState<LogWorkoutSheet> createState() => _LogWorkoutSheetState();
 }
 
-class _LogWorkoutSheetState extends State<LogWorkoutSheet> {
+class _LogWorkoutSheetState extends ConsumerState<LogWorkoutSheet> {
   final _formKey = GlobalKey<FormState>();
   String _selectedCategory = 'Running';
   final _durationController = TextEditingController();
@@ -33,6 +35,15 @@ class _LogWorkoutSheetState extends State<LogWorkoutSheet> {
 
   void _handleSave() {
     if (_formKey.currentState?.validate() ?? false) {
+      final duration = int.tryParse(_durationController.text.trim()) ?? 0;
+      final calories = int.tryParse(_caloriesController.text.trim()) ?? 0;
+
+      ref.read(workoutsProvider.notifier).logWorkout(
+            activityType: _selectedCategory,
+            durationMins: duration,
+            caloriesBurned: calories,
+          );
+
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

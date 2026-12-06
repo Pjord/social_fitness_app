@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../workouts/presentation/providers/workouts_provider.dart';
 import '../../../workouts/presentation/widgets/log_workout_sheet.dart';
 
-class WorkoutsTab extends StatelessWidget {
+class WorkoutsTab extends ConsumerWidget {
   const WorkoutsTab({super.key});
 
   void _showLogWorkoutSheet(BuildContext context) {
@@ -18,8 +20,29 @@ class WorkoutsTab extends StatelessWidget {
     );
   }
 
+  IconData _getIconForActivity(String type) {
+    switch (type.toLowerCase()) {
+      case 'running':
+        return Icons.directions_run;
+      case 'cycling':
+        return Icons.directions_bike;
+      case 'weights':
+        return Icons.fitness_center;
+      case 'yoga':
+        return Icons.self_improvement;
+      case 'swimming':
+        return Icons.pool;
+      case 'hiit':
+        return Icons.bolt;
+      default:
+        return Icons.fitness_center;
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final workouts = ref.watch(workoutsProvider);
+
     final categories = [
       {'name': 'Running', 'icon': Icons.directions_run, 'color': Colors.orange},
       {'name': 'Cycling', 'icon': Icons.directions_bike, 'color': Colors.blue},
@@ -121,42 +144,95 @@ class WorkoutsTab extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
 
-          Container(
-            padding: AppSpacing.paddingLg,
-            decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: const Center(
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.history,
-                    size: 40,
-                    color: AppColors.textMuted,
-                  ),
-                  SizedBox(height: AppSpacing.sm),
-                  Text(
-                    'No logged workouts yet',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.xs),
-                  Text(
-                    'Your logged workout sessions will appear here.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
+          if (workouts.isEmpty)
+            Container(
+              padding: AppSpacing.paddingLg,
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                border: Border.all(color: AppColors.border),
               ),
-            ),
-          ),
+              child: const Center(
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.history,
+                      size: 40,
+                      color: AppColors.textMuted,
+                    ),
+                    SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'No logged workouts yet',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.xs),
+                    Text(
+                      'Tap "Log Activity" above to record your first workout session!',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            ...workouts.map((w) {
+              return Container(
+                margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+                padding: AppSpacing.paddingMd,
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: const Color(0x268BEA54),
+                      child: Icon(
+                        _getIconForActivity(w.activityType),
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            w.activityType,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${w.caloriesBurned} kcal burned',
+                            style: const TextStyle(
+                              color: AppColors.textMuted,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      '${w.durationMins} min',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
         ],
       ),
     );
