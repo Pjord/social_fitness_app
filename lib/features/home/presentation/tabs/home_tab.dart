@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../posts/presentation/providers/posts_provider.dart';
 import '../../../posts/presentation/widgets/create_post_sheet.dart';
 
-class HomeTab extends StatelessWidget {
+class HomeTab extends ConsumerWidget {
   const HomeTab({super.key});
 
   void _showCreatePostSheet(BuildContext context) {
@@ -19,7 +22,11 @@ class HomeTab extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authProvider);
+    final posts = ref.watch(postsProvider);
+    final username = authState.username ?? 'Lock-In User';
+
     return SafeArea(
       child: ListView(
         padding: AppSpacing.paddingLg,
@@ -28,30 +35,30 @@ class HomeTab extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Column(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Welcome back 👋',
                     style: TextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  SizedBox(height: AppSpacing.xs),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
-                    'Lock-In User',
-                    style: TextStyle(
+                    username,
+                    style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ],
               ),
-              CircleAvatar(
+              const CircleAvatar(
                 radius: 22,
                 backgroundColor: AppColors.primary,
-                child: const Icon(
+                child: Icon(
                   Icons.person,
                   color: Colors.black,
                 ),
@@ -155,43 +162,162 @@ class HomeTab extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
 
-          // Feed Placeholder Card
-          Container(
-            padding: AppSpacing.paddingLg,
-            decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: const Center(
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.dynamic_feed_outlined,
-                    size: 48,
-                    color: AppColors.textMuted,
-                  ),
-                  SizedBox(height: AppSpacing.sm),
-                  Text(
-                    'No posts yet',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.xs),
-                  Text(
-                    'Posts shared by you and people you follow will appear here.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
+          // Feed Content (Placeholder or Dynamic List)
+          if (posts.isEmpty)
+            Container(
+              padding: AppSpacing.paddingLg,
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                border: Border.all(color: AppColors.border),
               ),
-            ),
-          ),
+              child: const Center(
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.dynamic_feed_outlined,
+                      size: 48,
+                      color: AppColors.textMuted,
+                    ),
+                    SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'No posts yet',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.xs),
+                    Text(
+                      'Tap "+ Create Post" above to share your first fitness update!',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            ...posts.map((post) {
+              return Container(
+                margin: const EdgeInsets.only(bottom: AppSpacing.md),
+                padding: AppSpacing.paddingMd,
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                  border: Border.all(color: Colors.white.withAlpha(13)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 18,
+                          backgroundColor: AppColors.primary,
+                          child: Text(
+                            post.userName[0],
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              post.userName,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                            const Text(
+                              'Just now',
+                              style: TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      post.title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      post.subtitle,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm + AppSpacing.xs,
+                        vertical: AppSpacing.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0x1A8BEA54),
+                        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                      ),
+                      child: Text(
+                        post.stats,
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    const Divider(color: AppColors.border),
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            ref.read(postsProvider.notifier).toggleLike(post.id);
+                          },
+                          icon: Icon(
+                            post.isLiked ? Icons.favorite : Icons.favorite_border,
+                            color: post.isLiked ? Colors.redAccent : AppColors.textSecondary,
+                            size: 20,
+                          ),
+                        ),
+                        Text(
+                          '${post.likes}',
+                          style: const TextStyle(color: AppColors.textSecondary),
+                        ),
+                        const SizedBox(width: AppSpacing.lg),
+                        const Icon(
+                          Icons.mode_comment_outlined,
+                          color: AppColors.textSecondary,
+                          size: 20,
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        const Text(
+                          'Comment',
+                          style: TextStyle(color: AppColors.textSecondary),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            }),
         ],
       ),
     );

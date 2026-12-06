@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../providers/posts_provider.dart';
 
-class CreatePostSheet extends StatefulWidget {
+class CreatePostSheet extends ConsumerStatefulWidget {
   const CreatePostSheet({super.key});
 
   @override
-  State<CreatePostSheet> createState() => _CreatePostSheetState();
+  ConsumerState<CreatePostSheet> createState() => _CreatePostSheetState();
 }
 
-class _CreatePostSheetState extends State<CreatePostSheet> {
+class _CreatePostSheetState extends ConsumerState<CreatePostSheet> {
   final _formKey = GlobalKey<FormState>();
   final _captionController = TextEditingController();
   String _selectedTag = 'General';
@@ -30,6 +32,12 @@ class _CreatePostSheetState extends State<CreatePostSheet> {
 
   void _handlePost() {
     if (_formKey.currentState?.validate() ?? false) {
+      final caption = _captionController.text.trim();
+      ref.read(postsProvider.notifier).createPost(
+            title: '$_selectedTag Update',
+            subtitle: caption,
+            stats: 'Topic: $_selectedTag',
+          );
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
