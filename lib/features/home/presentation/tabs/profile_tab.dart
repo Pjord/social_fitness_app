@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/constants/app_routes.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 
-class ProfileTab extends StatelessWidget {
+class ProfileTab extends ConsumerWidget {
   const ProfileTab({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authProvider);
+    final username = authState.username ?? 'Lock-In User';
+
     return SafeArea(
       child: ListView(
         padding: AppSpacing.paddingLg,
         children: [
           // Profile Header
-          const Center(
+          Center(
             child: Column(
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 44,
                   backgroundColor: AppColors.primary,
                   child: Icon(
@@ -26,18 +29,18 @@ class ProfileTab extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
-                SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.md),
                 Text(
-                  'Lock-In User',
-                  style: TextStyle(
+                  username,
+                  style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
-                  '@username • Level 1 Athlete',
-                  style: TextStyle(
+                  '@${username.toLowerCase().replaceAll(' ', '_')} • Level 1 Athlete',
+                  style: const TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 14,
                   ),
@@ -95,7 +98,7 @@ class ProfileTab extends StatelessWidget {
             width: double.infinity,
             height: 50,
             child: OutlinedButton.icon(
-              onPressed: () => context.go(AppRoutes.start),
+              onPressed: () => ref.read(authProvider.notifier).logout(),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.redAccent,
                 side: const BorderSide(color: Colors.redAccent),
