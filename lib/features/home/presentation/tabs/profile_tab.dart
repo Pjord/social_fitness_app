@@ -98,6 +98,12 @@ class ProfileTab extends ConsumerWidget {
           const SizedBox(height: AppSpacing.xl),
 
           // Options List
+          _ProfileMenuTile(
+            icon: Icons.people_outline,
+            title: 'Connections',
+            subtitle: 'Manage followers & following users',
+            onTap: () => context.push(AppRoutes.followers),
+          ),
           const _ProfileMenuTile(
             icon: Icons.track_changes,
             title: 'Fitness Goals',
@@ -182,11 +188,13 @@ class _ProfileMenuTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
+  final VoidCallback? onTap;
 
   const _ProfileMenuTile({
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.onTap,
   });
 
   @override
@@ -208,7 +216,7 @@ class _ProfileMenuTile extends StatelessWidget {
           style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
         ),
         trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-        onTap: () {},
+        onTap: onTap,
       ),
     );
   }
