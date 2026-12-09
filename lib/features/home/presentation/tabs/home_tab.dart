@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../posts/domain/models/post_model.dart';
 import '../../../posts/presentation/providers/posts_provider.dart';
+import '../../../posts/presentation/widgets/comments_sheet.dart';
 import '../../../posts/presentation/widgets/create_post_sheet.dart';
 
 class HomeTab extends ConsumerWidget {
@@ -18,6 +20,18 @@ class HomeTab extends ConsumerWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusXl)),
       ),
       builder: (_) => const CreatePostSheet(),
+    );
+  }
+
+  void _showCommentsSheet(BuildContext context, PostModel post) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusXl)),
+      ),
+      builder: (_) => CommentsSheet(post: post),
     );
   }
 
@@ -302,15 +316,22 @@ class HomeTab extends ConsumerWidget {
                           style: const TextStyle(color: AppColors.textSecondary),
                         ),
                         const SizedBox(width: AppSpacing.lg),
-                        const Icon(
-                          Icons.mode_comment_outlined,
-                          color: AppColors.textSecondary,
-                          size: 20,
-                        ),
-                        const SizedBox(width: AppSpacing.xs),
-                        const Text(
-                          'Comment',
-                          style: TextStyle(color: AppColors.textSecondary),
+                        InkWell(
+                          onTap: () => _showCommentsSheet(context, post),
+                          child: const Row(
+                            children: [
+                              Icon(
+                                Icons.mode_comment_outlined,
+                                color: AppColors.textSecondary,
+                                size: 20,
+                              ),
+                              SizedBox(width: AppSpacing.xs),
+                              Text(
+                                'Comment',
+                                style: TextStyle(color: AppColors.textSecondary),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
