@@ -7,6 +7,7 @@ class AppRoutes {
   static const String home = '/home';
   static const String profile = '/profile';
   static const String editProfile = '/edit-profile';
+  static const String followers = '/followers';
   static const String posts = '/posts';
   static const String leaderboard = '/leaderboard';
 }
