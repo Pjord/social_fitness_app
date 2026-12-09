@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/constants/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
@@ -11,6 +13,7 @@ class ProfileTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
     final username = authState.username ?? 'Lock-In User';
+    final bio = authState.bio ?? 'Pushing limits every day 🏃‍♂️';
 
     return SafeArea(
       child: ListView(
@@ -44,6 +47,31 @@ class ProfileTab extends ConsumerWidget {
                     color: AppColors.textMuted,
                     fontSize: 14,
                   ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  bio,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 13,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Edit Profile Button
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.editProfile),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(140, 36),
+                    foregroundColor: AppColors.primary,
+                    side: const BorderSide(color: AppColors.primary),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                    ),
+                  ),
+                  icon: const Icon(Icons.edit, size: 16),
+                  label: const Text('Edit Profile'),
                 ),
               ],
             ),
