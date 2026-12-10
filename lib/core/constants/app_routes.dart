@@ -10,6 +10,7 @@ class AppRoutes {
   static const String fitnessGoals = '/fitness-goals';
   static const String followers = '/followers';
   static const String achievements = '/achievements';
+  static const String settings = '/settings';
   static const String posts = '/posts';
   static const String leaderboard = '/leaderboard';
 }
