@@ -145,10 +145,11 @@ class ProfileTab extends ConsumerWidget {
             title: 'Notifications',
             subtitle: 'Daily reminders & activity alerts',
           ),
-          const _ProfileMenuTile(
+          _ProfileMenuTile(
             icon: Icons.settings_outlined,
             title: 'Settings',
             subtitle: 'Privacy, account & devices',
+            onTap: () => context.push(AppRoutes.settings),
           ),
 
           const SizedBox(height: AppSpacing.lg),
