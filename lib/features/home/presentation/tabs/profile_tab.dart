@@ -104,10 +104,11 @@ class ProfileTab extends ConsumerWidget {
             subtitle: 'Manage followers & following users',
             onTap: () => context.push(AppRoutes.followers),
           ),
-          const _ProfileMenuTile(
+          _ProfileMenuTile(
             icon: Icons.track_changes,
             title: 'Fitness Goals',
             subtitle: 'Set weight loss, endurance & strength goals',
+            onTap: () => context.push(AppRoutes.fitnessGoals),
           ),
           const _ProfileMenuTile(
             icon: Icons.favorite_border,
