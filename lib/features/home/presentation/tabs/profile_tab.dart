@@ -41,11 +41,30 @@ class ProfileTab extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(
-                  '@${username.toLowerCase().replaceAll(' ', '_')} • Level 1 Athlete',
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 14,
+                GestureDetector(
+                  onTap: () => context.push(AppRoutes.achievements),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0x1A8BEA54),
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                      border: Border.all(color: const Color(0x4D8BEA54)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.emoji_events, size: 14, color: AppColors.primary),
+                        const SizedBox(width: 4),
+                        Text(
+                          '@${username.toLowerCase().replaceAll(' ', '_')} • Level 1 Athlete',
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
@@ -109,6 +128,12 @@ class ProfileTab extends ConsumerWidget {
             title: 'Fitness Goals',
             subtitle: 'Set weight loss, endurance & strength goals',
             onTap: () => context.push(AppRoutes.fitnessGoals),
+          ),
+          _ProfileMenuTile(
+            icon: Icons.emoji_events_outlined,
+            title: 'Achievements & Badges',
+            subtitle: 'View unlocked milestone badges & trophies',
+            onTap: () => context.push(AppRoutes.achievements),
           ),
           const _ProfileMenuTile(
             icon: Icons.favorite_border,
