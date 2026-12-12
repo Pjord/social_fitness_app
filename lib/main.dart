@@ -21,6 +21,13 @@ void main() async {
       url: supabaseUrl,
       anonKey: supabaseAnonKey,
     );
+
+    try {
+      await Supabase.instance.client.from('profiles').select().limit(1);
+      debugPrint('✅ Supabase connected successfully!');
+    } catch (e) {
+      debugPrint('ℹ️ Supabase connection check: $e');
+    }
   }
 
   runApp(
