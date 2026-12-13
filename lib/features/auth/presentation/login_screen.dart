@@ -27,16 +27,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (_formKey.currentState?.validate() ?? false) {
       final email = _emailController.text.trim();
-      final username = email.contains('@') ? email.split('@')[0] : 'User';
-      ref.read(authProvider.notifier).login(username: username);
+      final password = _passwordController.text;
+
+      final success = await ref
+          .read(authProvider.notifier)
+          .signIn(email: email, password: password);
+
+      if (!mounted) return;
+
+      if (!success) {
+        final error = ref.read(authProvider).errorMessage ?? 'Login failed';
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(error),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppStrings.logIn),
@@ -121,13 +138,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
-                // Submit Button
+                // Submit Button with Loading Indicator
                 SizedBox(
                   width: double.infinity,
                   height: 52,
                   child: ElevatedButton(
-                    onPressed: _handleLogin,
-                    child: const Text(AppStrings.logIn),
+                    onPressed: authState.isLoading ? null : _handleLogin,
+                    child: authState.isLoading
+                        ? const SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                            ),
+                          )
+                        : const Text(AppStrings.logIn),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
