@@ -5,6 +5,7 @@ import '../../../../core/constants/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../profile/presentation/providers/profile_stats_provider.dart';
 
 class ProfileTab extends ConsumerWidget {
   const ProfileTab({super.key});
@@ -12,6 +13,7 @@ class ProfileTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
+    final statsAsync = ref.watch(profileStatsProvider);
     final username = authState.username ?? 'Lock-In User';
     final bio = authState.bio ?? 'Pushing limits every day';
 
@@ -105,13 +107,33 @@ class ProfileTab extends ConsumerWidget {
               borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _ProfileStat(title: 'Workouts', value: '0'),
-                _ProfileStat(title: 'Points', value: '0'),
-                _ProfileStat(title: 'Streak', value: '0 Days'),
-              ],
+            child: statsAsync.when(
+              data: (stats) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _ProfileStat(title: 'Workouts', value: '${stats['workouts']}'),
+                    _ProfileStat(title: 'Points', value: '${stats['points']}'),
+                    _ProfileStat(title: 'Streak', value: '${stats['streak']} Days'),
+                  ],
+                );
+              },
+              loading: () => const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _ProfileStat(title: 'Workouts', value: '...'),
+                  _ProfileStat(title: 'Points', value: '...'),
+                  _ProfileStat(title: 'Streak', value: '...'),
+                ],
+              ),
+              error: (err, stack) => const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _ProfileStat(title: 'Workouts', value: '0'),
+                  _ProfileStat(title: 'Points', value: '0'),
+                  _ProfileStat(title: 'Streak', value: '0 Days'),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
