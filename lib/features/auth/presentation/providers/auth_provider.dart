@@ -36,7 +36,11 @@ class AuthState {
 class AuthNotifier extends Notifier<AuthState> {
   @override
   AuthState build() {
-    return const AuthState(isLoggedIn: false);
+    return const AuthState(
+      isLoggedIn: true,
+      username: 'Alex Rivera',
+      bio: 'Pushing limits every day',
+    );
   }
 
   void login({required String username}) {
