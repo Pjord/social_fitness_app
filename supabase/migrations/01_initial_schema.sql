@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS public.posts (
   title TEXT NOT NULL,
   subtitle TEXT NOT NULL,
   stats TEXT NOT NULL,
+  image_url TEXT,
   likes INT4 DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );

@@ -5,6 +5,7 @@ class PostModel {
   final String title;
   final String subtitle;
   final String stats;
+  final String? imageUrl;
   final int likes;
   final bool isLiked;
   final DateTime createdAt;
@@ -16,6 +17,7 @@ class PostModel {
     required this.title,
     required this.subtitle,
     required this.stats,
+    this.imageUrl,
     required this.likes,
     required this.isLiked,
     required this.createdAt,
@@ -28,6 +30,7 @@ class PostModel {
     String? title,
     String? subtitle,
     String? stats,
+    String? imageUrl,
     int? likes,
     bool? isLiked,
     DateTime? createdAt,
@@ -39,6 +42,7 @@ class PostModel {
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
       stats: stats ?? this.stats,
+      imageUrl: imageUrl ?? this.imageUrl,
       likes: likes ?? this.likes,
       isLiked: isLiked ?? this.isLiked,
       createdAt: createdAt ?? this.createdAt,
