@@ -1,16 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/repositories/local_posts_repository.dart';
+import '../../data/repositories/supabase_posts_repository.dart';
 import '../../domain/models/post_model.dart';
 import '../../domain/repositories/posts_repository.dart';
 
 final postsRepositoryProvider = Provider<PostsRepository>((ref) {
-  return LocalPostsRepository();
+  try {
+    final client = Supabase.instance.client;
+    return SupabasePostsRepository(client);
+  } catch (_) {
+    return LocalPostsRepository();
+  }
 });
 
 class PostsNotifier extends Notifier<List<PostModel>> {
   @override
   List<PostModel> build() {
     return [];
+  }
+
+  Future<void> fetchPosts() async {
+    final repo = ref.read(postsRepositoryProvider);
+    state = await repo.fetchPosts();
   }
 
   Future<void> createPost({
