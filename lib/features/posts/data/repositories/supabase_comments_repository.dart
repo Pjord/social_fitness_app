@@ -13,9 +13,9 @@ class SupabaseCommentsRepository {
         .eq('post_id', postId)
         .order('created_at', ascending: true);
 
-    return (response as List).map((map) {
+    return (response as List).map<Map<String, String>>((map) {
       final profiles = map['profiles'] as Map<String, dynamic>?;
-      final userName = profiles?['username'] ?? 'User';
+      final userName = (profiles?['username'] ?? 'User').toString();
 
       return {
         'user': userName,

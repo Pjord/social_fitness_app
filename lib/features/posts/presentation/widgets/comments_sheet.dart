@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../data/repositories/supabase_comments_repository.dart';
 import '../../domain/models/post_model.dart';
 
 class CommentsSheet extends StatefulWidget {
@@ -21,6 +23,27 @@ class _CommentsSheetState extends State<CommentsSheet> {
       'time': '5m ago',
     },
   ];
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLiveComments();
+  }
+
+  Future<void> _loadLiveComments() async {
+    try {
+      final client = Supabase.instance.client;
+      final repo = SupabaseCommentsRepository(client);
+      final liveComments = await repo.fetchComments(widget.post.id);
+      if (mounted && liveComments.isNotEmpty) {
+        setState(() {
+          _comments.clear();
+          _comments.addAll(liveComments);
+        });
+      }
+    } catch (_) {}
+  }
 
   @override
   void dispose() {
@@ -28,17 +51,34 @@ class _CommentsSheetState extends State<CommentsSheet> {
     super.dispose();
   }
 
-  void _handleAddComment() {
+  Future<void> _handleAddComment() async {
     final text = _commentController.text.trim();
-    if (text.isNotEmpty) {
+    if (text.isEmpty) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final client = Supabase.instance.client;
+      final repo = SupabaseCommentsRepository(client);
+      await repo.addComment(postId: widget.post.id, text: text);
+      await _loadLiveComments();
+    } catch (_) {
       setState(() {
         _comments.add({
           'user': 'You',
           'text': text,
           'time': 'Just now',
         });
-        _commentController.clear();
       });
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _commentController.clear();
+        });
+      }
     }
   }
 
@@ -192,12 +232,18 @@ class _CommentsSheetState extends State<CommentsSheet> {
               ),
               const SizedBox(width: AppSpacing.sm),
               IconButton.filled(
-                onPressed: _handleAddComment,
+                onPressed: _isLoading ? null : _handleAddComment,
                 style: IconButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.black,
                 ),
-                icon: const Icon(Icons.send, size: 18),
+                icon: _isLoading
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(Colors.black)),
+                      )
+                    : const Icon(Icons.send, size: 18),
               ),
             ],
           ),
