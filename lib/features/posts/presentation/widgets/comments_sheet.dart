@@ -17,7 +17,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
   final List<Map<String, String>> _comments = [
     {
       'user': 'Sarah Connor',
-      'text': 'Great work! Keep pushing! 🔥',
+      'text': 'Great work! Keep pushing!',
       'time': '5m ago',
     },
   ];

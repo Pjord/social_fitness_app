@@ -41,7 +41,7 @@ class _CreatePostSheetState extends ConsumerState<CreatePostSheet> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Post published locally! 🚀'),
+          content: Text('Post published locally!'),
           backgroundColor: AppColors.primary,
           duration: Duration(seconds: 2),
         ),

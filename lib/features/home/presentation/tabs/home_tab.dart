@@ -53,7 +53,7 @@ class HomeTab extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Welcome back 👋',
+                    'Welcome back',
                     style: TextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,

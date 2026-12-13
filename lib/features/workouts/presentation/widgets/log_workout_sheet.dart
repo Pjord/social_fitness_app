@@ -47,7 +47,7 @@ class _LogWorkoutSheetState extends ConsumerState<LogWorkoutSheet> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Workout logged locally! 🎉'),
+          content: Text('Workout logged locally!'),
           backgroundColor: AppColors.primary,
           duration: Duration(seconds: 2),
         ),

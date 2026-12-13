@@ -22,7 +22,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     super.initState();
     final authState = ref.read(authProvider);
     _nameController = TextEditingController(text: authState.username ?? 'Lock-In User');
-    _bioController = TextEditingController(text: authState.bio ?? 'Pushing limits every day 🏃‍♂️');
+    _bioController = TextEditingController(text: authState.bio ?? 'Pushing limits every day');
   }
 
   @override
@@ -41,7 +41,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       context.pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Profile updated successfully! ✨'),
+          content: Text('Profile updated successfully!'),
           backgroundColor: AppColors.primary,
           duration: Duration(seconds: 2),
         ),

@@ -57,7 +57,7 @@ class AuthNotifier extends Notifier<AuthState> {
         isLoggedIn: true,
         isLoading: false,
         username: derivedUsername,
-        bio: 'Pushing limits every day 🏃‍♂️',
+        bio: 'Pushing limits every day',
       );
       return true;
     } catch (e) {

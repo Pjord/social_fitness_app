@@ -19,7 +19,7 @@ class _FitnessGoalsScreenState extends State<FitnessGoalsScreen> {
     context.pop();
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Fitness goals updated successfully! 🎯'),
+        content: Text('Fitness goals updated successfully!'),
         backgroundColor: AppColors.primary,
         duration: Duration(seconds: 2),
       ),

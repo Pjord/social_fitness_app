@@ -13,7 +13,7 @@ class ProfileTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
     final username = authState.username ?? 'Lock-In User';
-    final bio = authState.bio ?? 'Pushing limits every day 🏃‍♂️';
+    final bio = authState.bio ?? 'Pushing limits every day';
 
     return SafeArea(
       child: ListView(

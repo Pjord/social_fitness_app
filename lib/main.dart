@@ -13,7 +13,7 @@ void main() async {
   try {
     await dotenv.load(fileName: ".env");
   } catch (e) {
-    debugPrint('ℹ️ Could not load .env file: $e');
+    debugPrint('[Config] Could not load .env file: $e');
   }
 
   final supabaseUrl = dotenv.env['SUPABASE_URL'] ?? '';
@@ -29,9 +29,9 @@ void main() async {
 
     try {
       await Supabase.instance.client.from('profiles').select().limit(1);
-      debugPrint('✅ Supabase connected successfully!');
+      debugPrint('[Supabase] Connected successfully!');
     } catch (e) {
-      debugPrint('ℹ️ Supabase connection check: $e');
+      debugPrint('[Supabase] Connection check: $e');
     }
   }
 
