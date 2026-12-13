@@ -278,6 +278,25 @@ class HomeTab extends ConsumerWidget {
                         fontSize: 14,
                       ),
                     ),
+                    if (post.imageUrl != null && post.imageUrl!.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                        child: Image.network(
+                          post.imageUrl!,
+                          height: 180,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) => Container(
+                            height: 140,
+                            color: Colors.white10,
+                            child: const Center(
+                              child: Icon(Icons.image_not_supported_outlined, color: AppColors.textMuted),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.sm),
                     Container(
                       padding: const EdgeInsets.symmetric(
