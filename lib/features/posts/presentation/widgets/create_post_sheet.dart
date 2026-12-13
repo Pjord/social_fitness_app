@@ -1,5 +1,7 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../providers/posts_provider.dart';
@@ -14,6 +16,8 @@ class CreatePostSheet extends ConsumerStatefulWidget {
 class _CreatePostSheetState extends ConsumerState<CreatePostSheet> {
   final _formKey = GlobalKey<FormState>();
   final _captionController = TextEditingController();
+  final ImagePicker _picker = ImagePicker();
+  XFile? _pickedImage;
   String _selectedTag = 'General';
 
   final List<String> _tags = [
@@ -28,6 +32,24 @@ class _CreatePostSheetState extends ConsumerState<CreatePostSheet> {
   void dispose() {
     _captionController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickImage() async {
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1080,
+        maxHeight: 1080,
+        imageQuality: 85,
+      );
+      if (image != null) {
+        setState(() {
+          _pickedImage = image;
+        });
+      }
+    } catch (e) {
+      debugPrint('[ImagePicker] Error picking image: $e');
+    }
   }
 
   void _handlePost() {
@@ -111,7 +133,7 @@ class _CreatePostSheetState extends ConsumerState<CreatePostSheet> {
             // Caption Field
             TextFormField(
               controller: _captionController,
-              maxLines: 4,
+              maxLines: 3,
               decoration: const InputDecoration(
                 hintText: 'Share your fitness progress or thoughts...',
                 border: OutlineInputBorder(),
@@ -123,6 +145,55 @@ class _CreatePostSheetState extends ConsumerState<CreatePostSheet> {
                 return null;
               },
             ),
+            const SizedBox(height: AppSpacing.md),
+
+            // Photo Attachment Picker & Preview
+            if (_pickedImage != null)
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                    child: Image.file(
+                      File(_pickedImage!.path),
+                      height: 140,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: Colors.black87,
+                      child: IconButton(
+                        padding: EdgeInsets.zero,
+                        icon: const Icon(Icons.close, size: 16, color: Colors.white),
+                        onPressed: () {
+                          setState(() {
+                            _pickedImage = null;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else
+              OutlinedButton.icon(
+                onPressed: _pickImage,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 44),
+                  foregroundColor: AppColors.primary,
+                  side: const BorderSide(color: AppColors.border),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  ),
+                ),
+                icon: const Icon(Icons.add_a_photo_outlined, size: 20),
+                label: const Text('Add Photo'),
+              ),
+
             const SizedBox(height: AppSpacing.lg),
 
             // Publish Button
