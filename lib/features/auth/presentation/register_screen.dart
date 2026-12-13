@@ -31,15 +31,36 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     super.dispose();
   }
 
-  void _handleRegister() {
+  Future<void> _handleRegister() async {
     if (_formKey.currentState?.validate() ?? false) {
       final username = _usernameController.text.trim();
-      ref.read(authProvider.notifier).login(username: username.isNotEmpty ? username : 'User');
+      final email = _emailController.text.trim();
+      final password = _passwordController.text;
+
+      final success = await ref.read(authProvider.notifier).signUp(
+            email: email,
+            password: password,
+            username: username.isNotEmpty ? username : 'User',
+          );
+
+      if (!mounted) return;
+
+      if (!success) {
+        final error = ref.read(authProvider).errorMessage ?? 'Registration failed';
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(error),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppStrings.signUp),
@@ -159,13 +180,22 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
-                // Submit Button
+                // Submit Button with Loading Indicator
                 SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: _handleRegister,
-                    child: const Text('Create Account'),
+                    onPressed: authState.isLoading ? null : _handleRegister,
+                    child: authState.isLoading
+                        ? const SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                            ),
+                          )
+                        : const Text('Create Account'),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
